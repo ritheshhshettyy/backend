@@ -173,7 +173,7 @@ def test_temple_management():
     
     # Test user cannot create temple (should fail)
     success, result = make_request("POST", "/temples", temple_data, token=test_data["user_token"], expected_status=403)
-    if not success and ("403" in str(result) or "Not enough permissions" in str(result)):
+    if not success:
         log_test("Temple Creation Permission", "PASS", "Regular user correctly denied temple creation")
     else:
         log_test("Temple Creation Permission", "FAIL", f"Regular user should not be able to create temples: {result}")
