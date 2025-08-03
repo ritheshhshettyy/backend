@@ -399,21 +399,21 @@ def test_error_handling():
     """Test error handling for invalid requests"""
     # Test invalid temple ID
     success, result = make_request("GET", "/temples/invalid-id", expected_status=404)
-    if not success:
+    if success:  # We expect 404, so success means the test passed
         log_test("Invalid Temple ID", "PASS", "Correctly returns 404 for invalid temple")
     else:
         return log_test("Invalid Temple ID", "FAIL", f"Should return 404 for invalid temple: {result}")
     
     # Test invalid event ID
     success, result = make_request("GET", "/events/invalid-id", expected_status=404)
-    if not success:
+    if success:  # We expect 404, so success means the test passed
         log_test("Invalid Event ID", "PASS", "Correctly returns 404 for invalid event")
     else:
         return log_test("Invalid Event ID", "FAIL", f"Should return 404 for invalid event: {result}")
     
     # Test unauthorized access
     success, result = make_request("GET", "/auth/me", expected_status=401)
-    if not success:
+    if success:  # We expect 401, so success means the test passed
         return log_test("Unauthorized Access", "PASS", "Correctly returns 401 for unauthorized access")
     return log_test("Unauthorized Access", "FAIL", f"Should return 401 for unauthorized access: {result}")
 
