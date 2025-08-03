@@ -226,7 +226,7 @@ def test_event_management():
     
     # Test user cannot create event (should fail)
     success, result = make_request("POST", "/events", event_data, token=test_data["user_token"], expected_status=403)
-    if not success:
+    if success:  # We expect 403, so success means the test passed
         log_test("Event Creation Permission", "PASS", "Regular user correctly denied event creation")
     else:
         log_test("Event Creation Permission", "FAIL", f"Regular user should not be able to create events: {result}")
