@@ -55,6 +55,7 @@ class User(BaseModel):
     email: EmailStr
     phone: str
     role: str = "user"  # admin or user
+    hashed_password: str
     is_active: bool = True
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
