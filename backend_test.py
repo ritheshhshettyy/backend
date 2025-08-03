@@ -109,8 +109,8 @@ def test_user_login():
     """Test user login and JWT token generation"""
     # Login admin
     admin_login = {
-        "email": "rajesh.admin@temple.com",
-        "password": "SecureAdmin123!"
+        "email": test_data["admin_email"],
+        "password": test_data["admin_password"]
     }
     
     success, result = make_request("POST", "/auth/login", admin_login, expected_status=200)
@@ -122,8 +122,8 @@ def test_user_login():
     
     # Login regular user
     user_login = {
-        "email": "priya.user@temple.com",
-        "password": "SecureUser123!"
+        "email": test_data["user_email"],
+        "password": test_data["user_password"]
     }
     
     success, result = make_request("POST", "/auth/login", user_login, expected_status=200)
