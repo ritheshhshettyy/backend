@@ -67,10 +67,13 @@ def test_root_endpoint():
 
 def test_user_registration():
     """Test user registration for both admin and regular user"""
+    # Use unique emails with timestamp to avoid conflicts
+    timestamp = str(int(time.time()))
+    
     # Register admin user
     admin_data = {
         "name": "Rajesh Kumar",
-        "email": "rajesh.admin@temple.com",
+        "email": f"rajesh.admin.{timestamp}@temple.com",
         "phone": "+91-9876543210",
         "password": "SecureAdmin123!",
         "role": "admin"
@@ -79,6 +82,8 @@ def test_user_registration():
     success, result = make_request("POST", "/auth/register", admin_data, expected_status=200)
     if success and result.get("email") == admin_data["email"]:
         test_data["admin_user"] = result
+        test_data["admin_email"] = admin_data["email"]
+        test_data["admin_password"] = admin_data["password"]
         log_test("Admin Registration", "PASS", f"Admin user created: {result['name']}")
     else:
         return log_test("Admin Registration", "FAIL", str(result))
@@ -86,7 +91,7 @@ def test_user_registration():
     # Register regular user
     user_data = {
         "name": "Priya Sharma",
-        "email": "priya.user@temple.com",
+        "email": f"priya.user.{timestamp}@temple.com",
         "phone": "+91-9876543211",
         "password": "SecureUser123!",
         "role": "user"
@@ -95,6 +100,8 @@ def test_user_registration():
     success, result = make_request("POST", "/auth/register", user_data, expected_status=200)
     if success and result.get("email") == user_data["email"]:
         test_data["regular_user"] = result
+        test_data["user_email"] = user_data["email"]
+        test_data["user_password"] = user_data["password"]
         return log_test("User Registration", "PASS", f"Regular user created: {result['name']}")
     return log_test("User Registration", "FAIL", str(result))
 
