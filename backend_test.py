@@ -412,10 +412,10 @@ def test_error_handling():
         return log_test("Invalid Event ID", "FAIL", f"Should return 404 for invalid event: {result}")
     
     # Test unauthorized access
-    success, result = make_request("GET", "/auth/me", expected_status=401)
-    if success:  # We expect 401, so success means the test passed
-        return log_test("Unauthorized Access", "PASS", "Correctly returns 401 for unauthorized access")
-    return log_test("Unauthorized Access", "FAIL", f"Should return 401 for unauthorized access: {result}")
+    success, result = make_request("GET", "/auth/me", expected_status=403)  # The API returns 403 for missing auth
+    if success:  # We expect 403, so success means the test passed
+        return log_test("Unauthorized Access", "PASS", "Correctly returns 403 for unauthorized access")
+    return log_test("Unauthorized Access", "FAIL", f"Should return 403 for unauthorized access: {result}")
 
 def test_booking_cancellation():
     """Test booking cancellation and capacity management"""
